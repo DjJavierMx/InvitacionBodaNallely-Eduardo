@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boda Nallely & Eduardo</title>
+
+<style>
+
+body{
+font-family: 'Georgia', serif;
+margin:0;
+background:#f8f8f8;
+text-align:center;
+color:#333;
+}
+
+header{
+background:white;
+padding:60px 20px;
+}
+
+h1{
+font-size:48px;
+margin:10px 0;
+}
+
+h2{
+font-size:28px;
+margin-top:40px;
+}
+
+.section{
+padding:60px 20px;
+background:white;
+margin:20px;
+border-radius:10px;
+}
+
+.quote{
+font-style:italic;
+max-width:600px;
+margin:auto;
+}
+
+.countdown{
+font-size:30px;
+margin-top:20px;
+color:#b08d57;
+}
+
+button{
+padding:15px 30px;
+border:none;
+background:#b08d57;
+color:white;
+font-size:16px;
+border-radius:5px;
+cursor:pointer;
+margin:10px;
+}
+
+button:hover{
+background:#8c6d40;
+}
+
+.gallery{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+}
+
+.gallery img{
+width:250px;
+border-radius:10px;
+}
+
+.dresscode{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-top:20px;
+}
+
+.color{
+width:40px;
+height:40px;
+border-radius:50%;
+border:2px solid #ccc;
+}
+
+footer{
+padding:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>Nallely & Eduardo</h1>
+
+<p class="quote">
+“Uno solo puede ser vencido, pero dos podrán resistir.
+Y además, la cuerda de tres hilos no se rompe fácilmente.”
+<br><br>
+Eclesiastés 4:12
+</p>
+
+</header>
+
+<div class="section">
+
+<h2>Nuestra Boda</h2>
+
+<p>
+Motivados por el amor que nos tenemos
+<br>
+y con la bendición de nuestros padres
+</p>
+
+<br>
+
+<b>Padres del novio</b>
+<br>
+Valente Cabrera Cabrera
+<br>
+Leticia Hernández García
+
+<br><br>
+
+<b>Padres de la novia</b>
+<br>
+José Guillermo Ubaldo Ortiz González
+<br>
+Nallely Arriaga Aguilar
+
+<br><br>
+
+<b>Padrinos de velación</b>
+<br>
+José Federico Martín Tlapa Fernández
+<br>
+Alicia Morales García
+
+</div>
+
+<div class="section">
+
+<h2>Fecha</h2>
+
+<h1>18 de Abril 2026</h1>
+
+<div class="countdown" id="contador"></div>
+
+</div>
+
+<div class="section">
+
+<h2>Ceremonia</h2>
+
+<p>
+Capilla de Nuestra Señora de Guadalupe
+<br>
+Tejería, Mpio. Teocelo, Ver.
+<br>
+12:00 pm
+</p>
+
+<button onclick="window.open('https://maps.app.goo.gl/9tvnRqWnzZMKknKr5')">
+Ver ubicación
+</button>
+
+</div>
+
+<div class="section">
+
+<h2>Recepción</h2>
+
+<p>
+Campo deportivo “Arturo Cabrera”
+<br>
+Tejerías, Mpio. Teocelo, Ver.
+<br>
+02:00 pm
+</p>
+
+<button onclick="window.open('https://maps.app.goo.gl/vFNZz23Bh1csmGB29')">
+Ver ubicación
+</button>
+
+</div>
+
+<div class="section">
+
+<h2>Código de Vestimenta</h2>
+
+<p>
+Recuerda, lo más importante para nosotros es que estés cómodo,
+pero te pedimos amablemente que NO utilices estos colores.
+</p>
+
+<div class="dresscode">
+
+<div class="color" style="background:white"></div>
+<div class="color" style="background:#f2f2f2"></div>
+<div class="color" style="background:#e8e8e8"></div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Galería</h2>
+
+<div class="gallery">
+
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Confirmación de asistencia</h2>
+
+<p>Haz clic en el botón para confirmar</p>
+
+<button onclick="window.open('https://wa.me/521228855679?text=Confirmo%20asistencia%20a%20la%20boda.')">
+Confirmar por WhatsApp
+</button>
+
+</div>
+
+<footer>
+
+<p>¡Esperamos contar con tu presencia!</p>
+
+</footer>
+
+<script>
+
+var fechaBoda = new Date("Apr 18, 2026 12:00:00").getTime();
+
+var contador = setInterval(function(){
+
+var ahora = new Date().getTime();
+
+var distancia = fechaBoda - ahora;
+
+var dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+var horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+var minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+var segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+document.getElementById("contador").innerHTML =
+dias + " días " + horas + " horas " + minutos + " min " + segundos + " seg ";
+
+},1000);
+
+</script>
+
+</body>
+</html>
